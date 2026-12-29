@@ -325,8 +325,9 @@ module Solace
       #
       # @param pubkey [#to_s] The public key in any representation.
       # @return [Array<Integer>] 32 bytes.
+      # @raise [ArgumentError] If the value does not decode to exactly 32 bytes.
       def encode_pubkey(pubkey)
-        base58_to_bytes(pubkey.to_s)
+        Solace::PublicKey.from_address(pubkey.to_s).to_bytes
       end
 
       # Decodes a public key from 32 bytes.

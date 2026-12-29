@@ -256,6 +256,13 @@ describe Solace::Utils::Codecs do
       assert_equal 32, encoded.length
       assert_equal pubkey, Solace::Utils::Codecs.decode_pubkey(StringIO.new(encoded.pack('C*')))
     end
+
+    it 'refuses a value that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Utils::Codecs.encode_pubkey(value) }
+      end
+    end
   end
 
   describe '#encode_vec_pubkeys / #decode_vec_pubkeys' do
@@ -275,6 +282,13 @@ describe Solace::Utils::Codecs do
       assert_equal [0, 0, 0, 0], encoded
       assert_equal [], Solace::Utils::Codecs.decode_vec_pubkeys(StringIO.new(encoded.pack('C*')))
     end
+
+    it 'refuses a value that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Utils::Codecs.encode_vec_pubkeys([pubkeys.first, value]) }
+      end
+    end
   end
 
   describe '#encode_smallvec_u8_pubkeys' do
@@ -286,6 +300,13 @@ describe Solace::Utils::Codecs do
       encoded = Solace::Utils::Codecs.encode_smallvec_u8_pubkeys(pubkeys)
       assert_equal 2, encoded.first
       assert_equal 1 + (32 * 2), encoded.length
+    end
+
+    it 'refuses a value that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Utils::Codecs.encode_smallvec_u8_pubkeys([pubkeys.first, value]) }
+      end
     end
   end
 
@@ -303,6 +324,13 @@ describe Solace::Utils::Codecs do
       encoded = Solace::Utils::Codecs.encode_option_pubkey(nil)
       assert_equal [0], encoded
       assert_nil Solace::Utils::Codecs.decode_option_pubkey(StringIO.new(encoded.pack('C*')))
+    end
+
+    it 'refuses a value that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Utils::Codecs.encode_option_pubkey(value) }
+      end
     end
   end
 
