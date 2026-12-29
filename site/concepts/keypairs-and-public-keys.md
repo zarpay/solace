@@ -55,6 +55,10 @@ pubkey = Solace::PublicKey.from_address("9xQe…")
 
 # From 32 raw bytes (Array<Integer> or a 32-byte String).
 pubkey = Solace::PublicKey.new(bytes)
+
+# The Option<Pubkey> encoding of a key that may be absent.
+Solace::PublicKey.option_bytes(nil)     # => [0]
+Solace::PublicKey.option_bytes(keypair) # => [1, …] (1 + the 32 key bytes)
 ```
 
 | Method | Returns | Description |
