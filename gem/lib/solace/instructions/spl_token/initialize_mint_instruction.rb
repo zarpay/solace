@@ -71,13 +71,7 @@ module Solace
           INSTRUCTION_INDEX +
             [decimals] +
             Solace::PublicKey.from_address(mint_authority).to_bytes +
-            (
-              if freeze_authority
-                [1] + Solace::PublicKey.from_address(freeze_authority).to_bytes
-              else
-                [0]
-              end
-            )
+            Solace::PublicKey.option_bytes(freeze_authority)
         end
       end
     end

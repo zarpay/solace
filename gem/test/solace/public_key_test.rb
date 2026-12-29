@@ -77,4 +77,27 @@ describe Solace::PublicKey do
       assert_raises(ArgumentError) { Solace::PublicKey.from_address('invalid_address') }
     end
   end
+
+  describe '.option_bytes' do
+    let(:keypair) { Solace::Keypair.generate }
+
+    it 'encodes nil as a zero byte' do
+      assert_equal [0], Solace::PublicKey.option_bytes(nil)
+    end
+
+    it 'encodes a key as a one byte followed by its 32 bytes' do
+      expected = [1] + keypair.public_key_bytes
+
+      [keypair.address, keypair.public_key, keypair].each do |key|
+        assert_equal expected, Solace::PublicKey.option_bytes(key)
+      end
+    end
+
+    it 'refuses a value that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::PublicKey.option_bytes(value) }
+      end
+    end
+  end
 end

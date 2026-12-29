@@ -315,8 +315,7 @@ describe Solace::Utils::Codecs do
 
     it 'encodes and decodes Some(pubkey)' do
       encoded = Solace::Utils::Codecs.encode_option_pubkey(pubkey)
-      assert_equal 1, encoded.first
-      assert_equal 33, encoded.length
+      assert_equal [1] + Solace::Utils::Codecs.base58_to_bytes(pubkey), encoded
       assert_equal pubkey, Solace::Utils::Codecs.decode_option_pubkey(StringIO.new(encoded.pack('C*')))
     end
 

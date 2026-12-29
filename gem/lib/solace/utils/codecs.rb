@@ -374,10 +374,10 @@ module Solace
       #
       # @param pubkey [#to_s, nil] Base58 public key or nil.
       # @return [Array<Integer>]
+      # @raise [ArgumentError] If the value does not decode to exactly 32 bytes.
+      # @see Solace::PublicKey.option_bytes
       def encode_option_pubkey(pubkey)
-        return [0] if pubkey.nil?
-
-        [1] + encode_pubkey(pubkey)
+        Solace::PublicKey.option_bytes(pubkey)
       end
 
       # Decodes a Borsh Option<publicKey>: None → nil, Some(key) → base58 pubkey.

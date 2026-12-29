@@ -111,6 +111,24 @@ module Solace
       def from_address(address)
         new(Solace::Utils::Codecs.base58_to_bytes(address))
       end
+
+      # Encode an optional public key as an Option<publicKey>: a zero byte for
+      # none, or a one byte followed by the 32 bytes of the key
+      #
+      # @example
+      #   Solace::PublicKey.option_bytes(nil)     # => [0]
+      #   Solace::PublicKey.option_bytes(address) # => [1, ...] (33 bytes)
+      #
+      # @param address [#to_s, PublicKey, nil] The public key in any representation, or nil
+      # @return [Array<Integer>] The bytes of the encoded option
+      # @raise [ArgumentError] If the address is not a 32-byte public key
+      #
+      # @since 0.1.10
+      def option_bytes(address)
+        return [0] if address.nil?
+
+        [1] + from_address(address.to_s).to_bytes
+      end
     end
   end
 end
