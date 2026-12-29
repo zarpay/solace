@@ -66,4 +66,24 @@ describe Solace::Serializers::MessageSerializer do
       end
     end
   end
+
+  describe '#encode_recent_blockhash' do
+    let(:msg) { build(:legacy_message, :with_transfer_instruction) }
+
+    it 'writes the 32 bytes of the blockhash' do
+      assert_equal(
+        Solace::Utils::Codecs.base58_to_bytes(msg.recent_blockhash),
+        Solace::Serializers::MessageSerializer.new(msg).encode_recent_blockhash
+      )
+    end
+
+    it 'refuses a blockhash that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        msg.recent_blockhash = value
+
+        assert_raises(ArgumentError) { Solace::Serializers::MessageSerializer.new(msg).call }
+      end
+    end
+  end
 end

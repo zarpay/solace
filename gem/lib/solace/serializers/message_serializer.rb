@@ -6,6 +6,9 @@ module Solace
     #
     # @since 0.0.1
     class MessageSerializer < Solace::Serializers::BaseSerializer
+      # The length of a recent blockhash in bytes
+      BLOCKHASH_LENGTH = 32
+
       # @!attribute steps
       #   An ordered list of methods to serialize the message
       #
@@ -58,10 +61,14 @@ module Solace
       #   - [Recent blockhash (32 bytes)]
       #
       # @return [Array<Integer>] The bytes of the encoded recent blockhash
+      # @raise [ArgumentError] If the recent blockhash is not 32 bytes
       def encode_recent_blockhash
         raise 'Failed to serialize message: recent blockhash is nil' if record.recent_blockhash.nil?
 
-        Codecs.base58_to_bytes(record.recent_blockhash)
+        bytes = Codecs.base58_to_bytes(record.recent_blockhash)
+        return bytes if bytes.length == BLOCKHASH_LENGTH
+
+        raise ArgumentError, "Recent blockhash must be #{BLOCKHASH_LENGTH} bytes"
       end
 
       # Encodes the instructions of the transaction
