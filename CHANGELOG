@@ -20,6 +20,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ---
 
+## Unreleased
+
+### Changed
+
+1. A public key is written only as exactly 32 bytes. These now raise `ArgumentError` ("Public key must be 32 bytes") for a base58 value that decodes to any other length, where they used to write it as it was: `Solace::Utils::Codecs.encode_pubkey` and the vec, smallvec and option helpers built on it; the message and address lookup table serializers; and the instruction data of System Program create account (`owner`), SPL Token and Token-2022 initialize mint (`mint_authority`, `freeze_authority`) and Address Lookup Table extend (`addresses`). `Codecs.base58_to_bytes` still decodes any length.
+2. The message serializer raises `ArgumentError` ("Recent blockhash must be 32 bytes") for a recent blockhash of any other length.
+
 ## 0.1.9 - 2026-10-08
 
 ### Added

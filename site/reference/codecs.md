@@ -117,7 +117,7 @@ a base58 string via `#to_s` — a `String`, `Keypair`, or `PublicKey`.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `encode_pubkey` / `decode_pubkey` | `(#to_s) → Array<Integer>` / `(IO) → String` | A single 32-byte key. |
+| `encode_pubkey` / `decode_pubkey` | `(#to_s) → Array<Integer>` / `(IO) → String` | A single 32-byte key. Encoding raises `ArgumentError` for any other length. |
 | `encode_vec_pubkeys` / `decode_vec_pubkeys` | `(Array<#to_s>) → Array<Integer>` / `(IO) → Array<String>` | Borsh `Vec<Pubkey>`: u32 count + keys. |
 | `encode_smallvec_u8_pubkeys` | `(Array<#to_s>) → Array<Integer>` | SmallVec: u8 count + keys (message header account_keys). |
 
