@@ -40,6 +40,13 @@ describe Solace::Instructions::SystemProgram::CreateAccountInstruction do
         ix.data
       )
     end
+
+    it 'should refuse an owner that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Instructions::SystemProgram::CreateAccountInstruction.data(lamports, space, value) }
+      end
+    end
   end
 
   describe 'with custom program index' do

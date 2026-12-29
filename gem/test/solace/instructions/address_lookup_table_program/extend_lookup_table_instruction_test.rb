@@ -38,5 +38,12 @@ describe Solace::Instructions::AddressLookupTableProgram::ExtendLookupTableInstr
 
       assert_equal expected, ix.data
     end
+
+    it 'refuses an address that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Instructions::AddressLookupTableProgram::ExtendLookupTableInstruction.data([recipient1, value]) }
+      end
+    end
   end
 end

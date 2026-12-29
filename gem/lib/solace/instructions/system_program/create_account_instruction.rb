@@ -91,11 +91,12 @@ module Solace
         # @param space [Integer] Number of bytes to allocate for the new account
         # @param owner [String] The program_id of the owner of the new account
         # @return [Array] 4-byte instruction index + 8-byte lamports + 8-byte space + 32-byte owner
+        # @raise [ArgumentError] If the owner is not a 32-byte public key
         def self.data(lamports, space, owner)
           INSTRUCTION_INDEX +
             Solace::Utils::Codecs.encode_le_u64(lamports).bytes +
             Solace::Utils::Codecs.encode_le_u64(space).bytes +
-            Solace::Utils::Codecs.base58_to_bytes(owner)
+            Solace::PublicKey.from_address(owner).to_bytes
         end
       end
     end

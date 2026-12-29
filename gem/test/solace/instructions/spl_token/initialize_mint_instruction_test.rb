@@ -61,5 +61,19 @@ describe Solace::Instructions::SplToken::InitializeMintInstruction do
         )
       end
     end
+
+    it 'should refuse a mint authority that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Instructions::SplToken::InitializeMintInstruction.data(decimals, value, nil) }
+      end
+    end
+
+    it 'should refuse a freeze authority that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        assert_raises(ArgumentError) { Solace::Instructions::SplToken::InitializeMintInstruction.data(decimals, mint_authority, value) }
+      end
+    end
   end
 end

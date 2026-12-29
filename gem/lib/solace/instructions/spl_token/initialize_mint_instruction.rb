@@ -66,13 +66,14 @@ module Solace
         # @param mint_authority [String] Public key of the mint authority
         # @param freeze_authority [String, nil] Public key of the freeze authority
         # @return [Array<u8>] The instruction data
+        # @raise [ArgumentError] If an authority is not a 32-byte public key
         def self.data(decimals, mint_authority, freeze_authority)
           INSTRUCTION_INDEX +
             [decimals] +
-            Solace::Utils::Codecs.base58_to_bytes(mint_authority) +
+            Solace::PublicKey.from_address(mint_authority).to_bytes +
             (
               if freeze_authority
-                [1] + Solace::Utils::Codecs.base58_to_bytes(freeze_authority)
+                [1] + Solace::PublicKey.from_address(freeze_authority).to_bytes
               else
                 [0]
               end

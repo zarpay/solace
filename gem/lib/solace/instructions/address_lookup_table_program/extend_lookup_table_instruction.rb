@@ -58,10 +58,11 @@ module Solace
         #
         # @param addresses [Array<#to_s>] The addresses to append
         # @return [Array<Integer>]
+        # @raise [ArgumentError] If an address is not a 32-byte public key
         def self.data(addresses)
           INSTRUCTION_ID +
             Utils::Codecs.encode_le_u64(addresses.length).bytes +
-            addresses.flat_map { |address| Utils::Codecs.encode_pubkey(address) }
+            addresses.flat_map { |address| Solace::PublicKey.from_address(address.to_s).to_bytes }
         end
       end
     end
