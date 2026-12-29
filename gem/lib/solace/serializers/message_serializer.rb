@@ -46,9 +46,10 @@ module Solace
       #   - [Accounts (variable length)]
       #
       # @return [Array<Integer>] The bytes of the encoded accounts
+      # @raise [ArgumentError] If an account is not a 32-byte public key
       def encode_accounts
         Codecs.encode_compact_u16(record.accounts.size).bytes +
-          record.accounts.map { Codecs.base58_to_bytes(_1) }
+          record.accounts.map { Solace::PublicKey.from_address(_1).to_bytes }
       end
 
       # Encodes the recent blockhash of the transaction

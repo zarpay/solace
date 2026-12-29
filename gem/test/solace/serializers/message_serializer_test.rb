@@ -44,4 +44,26 @@ describe Solace::Serializers::MessageSerializer do
       end
     end
   end
+
+  describe '#encode_accounts' do
+    let(:accounts) { build(:legacy_message, :with_transfer_instruction).accounts }
+
+    it 'writes the count followed by the 32 bytes of each account' do
+      msg = build(:legacy_message, accounts: accounts)
+
+      assert_equal(
+        [3] + accounts.flat_map { |account| Solace::Utils::Codecs.base58_to_bytes(account) },
+        Solace::Serializers::MessageSerializer.new(msg).encode_accounts.flatten
+      )
+    end
+
+    it 'refuses an account that is not 32 bytes' do
+      # Base58 strings that decode to 33 and 31 bytes
+      ['z' * 44, '2' * 43].each do |value|
+        msg = build(:legacy_message, :with_transfer_instruction, accounts: [accounts.first, value, accounts.last])
+
+        assert_raises(ArgumentError) { Solace::Serializers::MessageSerializer.new(msg).call }
+      end
+    end
+  end
 end

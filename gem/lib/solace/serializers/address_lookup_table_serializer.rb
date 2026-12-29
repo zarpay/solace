@@ -22,8 +22,9 @@ module Solace
       #   - [Account key (32 bytes)]
       #
       # @return [Array<Integer>] The bytes of the encoded account
+      # @raise [ArgumentError] If the account is not a 32-byte public key
       def encode_account
-        Codecs.base58_to_bytes(record.account)
+        Solace::PublicKey.from_address(record.account).to_bytes
       end
 
       # Encodes the writable indexes of the address lookup table
